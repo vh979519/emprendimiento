@@ -1,0 +1,163 @@
+/* Estilos Base para la página Conocenos */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #bad0e4;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px 50px; /* Padding superior para evitar que el contenido se esconda tras el header fijo */
+}
+
+h1 {
+    text-align: center;
+    color: #324ca3; /* Color de acento */
+    margin-bottom: 20px;
+}
+
+/* Encabezado y Navegación (Se asumen estilos de la página anterior) */
+header {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #2373db;
+}
+
+/* ---------------------------------------------------- */
+/* ESTILOS CLAVE: GRID DEL EQUIPO (3 ARRIBA Y 3 ABAJO) */
+/* ---------------------------------------------------- */
+.equipo-grid {
+    display: grid;
+    /* Define la cuadrícula para que tenga 3 columnas de igual ancho (1fr) */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Espacio entre los miembros */
+    margin-top: 50px;
+}
+
+.miembro {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.miembro:hover {
+    transform: translateY(-5px); /* Pequeño efecto al pasar el mouse */
+}
+
+.foto-miembro {
+    width: 150px; /* Tamaño fijo para la foto */
+    height: 150px; /* Tamaño fijo para la foto */
+    border-radius: 50%; /* Hace la foto redonda */
+    object-fit: cover; /* Asegura que la imagen llene el círculo */
+    margin-bottom: 15px;
+    border: 3px solid #0da7ce; /* Borde de acento */
+}
+
+.nombre {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.rol {
+    font-size: 1em;
+    color: #2373db;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.miembro p {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* ---------------------------------------------------- */
+/* Media Queries para Responsividad (Esencial) */
+/* ---------------------------------------------------- */
+
+/* Tabletas (3 miembros por fila) */
+@media (max-width: 992px) {
+    .equipo-grid {
+        /* Mantenemos 3 columnas para tabletas si es posible, o ajustamos */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Móviles (2 miembros por fila) */
+@media (max-width: 768px) {
+    .equipo-grid {
+        /* Cambiamos a 2 columnas para una mejor visualización en móviles */
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .foto-miembro {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Móviles pequeños (1 miembro por fila) */
+@media (max-width: 576px) {
+    .equipo-grid {
+        /* Cambiamos a 1 columna apilada */
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+    margin-top: 50px;
+}      

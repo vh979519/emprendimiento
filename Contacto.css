@@ -1,0 +1,309 @@
+/* Estilos Generales */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #1b1a1a; /* El texto por defecto es blanco para el fondo de video oscuro */
+}
+
+/* ======================= */
+/* VIDEO BACKGROUND Y OVERLAY (Fondo fijo) */
+/* ======================= */
+.video-background-wrapper {
+    position: fixed; /* Fija el video para que no se mueva al hacer scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2; /* Capa más baja */
+}
+
+#full-screen-video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover; 
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Oscurecimiento del video */
+    background-color: rgba(0, 0, 0, 0.75); /* Negro con 75% de opacidad */
+    z-index: -1; 
+}
+
+/* ======================= */
+/* 1. Navegación (Header) */
+/* ======================= */
+header {
+    background-color: rgba(26, 26, 26, 0.9); /* Header semi-transparente */
+    padding: 20px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    position: sticky; 
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fcfcfc; /* Acento dorado/beige */
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease-in-out; 
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: #ffffff; 
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 5px 10px;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #5f81c0; 
+ 
+       
+        }
+
+.menu-toggle {
+    display: none; 
+}
+
+/* ======================= */
+/* 2. Sección Principal de Contacto (Contenido sobre el video) */
+/* ======================= */
+.contact-main {
+    max-width: 1000px;
+    margin: 50px auto; 
+    padding: 40px 20px;
+    display: flex; 
+    gap: 50px;
+    position: relative; 
+    z-index: 5; 
+    
+    /* Fondo semi-transparente del contenedor principal */
+    background-color: rgba(255, 255, 255, 0.1); 
+    border-radius: 10px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Columna de Información */
+.contact-info {
+    flex: 1;
+    padding-right: 20px;
+    /* Borde blanco semi-transparente */
+    border-right: 1px solid rgba(255, 255, 255, 0.4); 
+}
+
+.contact-info h2 {
+    font-size: 2.5rem;
+    color: rgb(8, 8, 8); 
+    margin-top: 0;
+}
+
+.contact-details h3 {
+    color: #1d1b1b;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2); 
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+.contact-details p {
+    line-height: 1.8;
+    color: #201f22; /* Texto ligeramente gris */
+}
+
+/* Columna de Formulario (Fondo más opaco para máxima legibilidad) */
+.contact-form-section {
+    flex: 1.5; 
+    background-color: rgba(20, 19, 19, 0.9); /* Blanco semi-opaco */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #333; /* Texto oscuro para el fondo claro del formulario */
+}
+
+.contact-form-section h3 {
+    font-size: 1.8rem;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: #555;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    background-color: #fff; 
+    border: 1px solid #dfcbcb;
+    /* ... resto de estilos de input ... */
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    box-sizing: border-box; 
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #7ea5e0;
+    outline: none;
+}
+
+.submit-btn {
+    background-color: #7e9de0;
+    color: #1a1a1a;
+    /* ... resto de estilos de botón ... */
+    display: inline-block;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #1240d6; 
+    transform: translateY(-2px);
+}
+
+/* ======================= */
+/* 3. Pie de Página (Footer) */
+/* ======================= */
+.main-footer {
+    background-color: rgba(26, 26, 26, 0.9);
+    color: #44e2e7; 
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 1rem;
+    position: fixed; /* Fijo en la parte inferior */
+    bottom: 0;
+    width: 100%;
+    z-index: 90;
+}
+
+.main-footer p:first-child {
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.main-footer p:last-child {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* ================================================= */
+/* MEDIA QUERIES (RESPONSIVE) */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    
+    /* RESPONSIVIDAD DEL HEADER */
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: #1a1a1a;
+        padding: 10px 0;
+        border-top: 1px solid #333;
+        z-index: 99;
+    }
+    
+    .nav-links.open {
+        display: flex; 
+    }
+
+    .nav-links li {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid #333;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: rgb(22, 21, 21);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    
+    /* RESPONSIVIDAD DE LA SECCIÓN DE CONTACTO */
+    .contact-main {
+        flex-direction: column; 
+        /* Asegura espacio para el header y footer fijo */
+        margin: 70px auto 100px auto; 
+        padding: 15px;
+        /* Hago el fondo más opaco en móvil para asegurar legibilidad */
+        background-color: rgba(255, 255, 255, 0.95); 
+        color: #333;
+    }
+
+    .contact-info {
+        border-right: none;
+        border-bottom: 1px solid #0612f3e7;
+        padding-bottom: 30px;
+        padding-right: 0;
+    }
+    
+    /* Restauro los colores de texto para el fondo claro en móvil */
+    .contact-info h2 {
+        color: #1a1a1a;
+    }
+    
+    .contact-details p {
+        color: #333;
+    }
+    
+    .contact-form-section {
+        background-color: transparent; /* El formulario se vuelve transparente sobre el fondo principal */
+        box-shadow: none;
+        padding: 0;
+    }
+}
